@@ -9,7 +9,9 @@ model = SentenceTransformer('all-MiniLM-L6-v2')
 print("Loading Vector Databases...")
 
 current_dir = os.path.dirname(os.path.abspath(__file__))
-project_root = os.path.dirname(os.path.dirname(current_dir)) # Since tests is inside src
+project_root = current_dir
+while os.path.basename(project_root) in ['src', 'scrape', 'tests', 'agents']:
+    project_root = os.path.dirname(project_root) # Since tests is inside src
 data_dir = os.path.join(project_root, 'data')
 
 # Load clubs data

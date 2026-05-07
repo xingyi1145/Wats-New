@@ -9,10 +9,9 @@ def generate_embeddings():
     # Assuming script is run from project root or src, try to locate file
     base_dir = os.path.dirname(os.path.abspath(__file__))
     # Check if we are in src
-    if os.path.basename(base_dir) == 'src':
-        project_root = os.path.dirname(base_dir)
-    else:
-        project_root = base_dir
+    project_root = base_dir
+    while os.path.basename(project_root) in ['src', 'scrape', 'tests', 'agents']:
+        project_root = os.path.dirname(project_root)
 
     data_dir = os.path.join(project_root, 'data')
     input_file = os.path.join(data_dir, 'wusa_clubs_fixed.json')
